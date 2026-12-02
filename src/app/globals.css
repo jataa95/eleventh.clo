@@ -1377,6 +1377,16 @@ html.intro .loader {
   margin-top: 20px;
   opacity: 0.6;
 }
+.footer__credit {
+  text-transform: none;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transition: color 0.2s;
+}
+.footer__base .footer__credit:hover {
+  color: #fff;
+  opacity: 1;
+}
 
 /* ==========================================================================
    SHOP: bar, drawer, toast, pages, product page, checkout

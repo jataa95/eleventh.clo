@@ -54,6 +54,12 @@ export function Footer() {
         <span>Eleventh Clothing · Since {site.est}</span>
         <span>{site.club}</span>
         <span>{site.tagline}</span>
+        <span>
+          Built by{" "}
+          <a href="https://ojdzn.vercel.app" target="_blank" rel="noopener" className="footer__credit">
+            oj.dzn ↗
+          </a>
+        </span>
       </div>
     </footer>
   );
