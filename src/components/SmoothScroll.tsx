@@ -9,7 +9,10 @@ export function SmoothScroll() {
     if (window.matchMedia("(prefers-reduced-motion: reduce), (pointer: coarse)").matches) return;
     const lenis = new Lenis({ duration: 1.15, anchors: true, autoRaf: true });
     const html = document.documentElement;
-    const sync = () => (html.classList.contains("menu-open") || html.classList.contains("bag-open") ? lenis.stop() : lenis.start());
+    const sync = () =>
+      html.classList.contains("menu-open") || html.classList.contains("bag-open") || html.classList.contains("intro")
+        ? lenis.stop()
+        : lenis.start();
     const mo = new MutationObserver(sync);
     mo.observe(html, { attributes: true, attributeFilter: ["class"] });
     return () => {
