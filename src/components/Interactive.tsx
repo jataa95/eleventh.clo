@@ -168,10 +168,6 @@ export function WeightBlock() {
           fill
           sizes="(max-width: 900px) 100vw, 25vw"
         />
-        <figcaption className="mono">
-          <span>EVERYDAY_SHORTS.JPG</span>
-          <span>₦20,000</span>
-        </figcaption>
       </figure>
     </div>
   );

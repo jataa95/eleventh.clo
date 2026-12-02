@@ -748,14 +748,6 @@ html.intro .loader {
 .weight__img img {
   object-fit: cover;
 }
-.weight__img figcaption {
-  position: absolute;
-  left: 12px;
-  right: 12px;
-  bottom: 10px;
-  display: flex;
-  justify-content: space-between;
-}
 
 /* 03 signatures */
 .sig__head {
