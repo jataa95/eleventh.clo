@@ -2253,7 +2253,9 @@ html.intro .loader {
   }
   .footer__base {
     flex-direction: column;
-    gap: 4px;
+    align-items: center;
+    gap: 6px;
+    text-align: center;
   }
 }
 
