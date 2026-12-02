@@ -1986,6 +1986,9 @@ html.intro .loader {
   margin-top: 8px;
   justify-content: center;
 }
+.pdp__now > span:first-child {
+  justify-content: center;
+}
 .acc {
   margin-top: 36px;
   border-top: 1px solid currentColor;
