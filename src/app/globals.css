@@ -2247,6 +2247,7 @@ html.intro .loader {
   }
   .filters {
     flex-direction: column;
+    flex-wrap: nowrap;
     align-items: stretch;
   }
   .chips {
