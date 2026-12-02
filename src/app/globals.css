@@ -2358,6 +2358,12 @@ html.intro .loader {
     gap: 6px;
     text-align: center;
   }
+  .footer__base > span:last-child {
+    margin-top: 22px;
+    padding-top: 18px;
+    border-top: 1px solid var(--line-d);
+    align-self: stretch;
+  }
 }
 
 @media (max-width: 560px) {
