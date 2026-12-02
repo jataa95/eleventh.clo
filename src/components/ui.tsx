@@ -34,6 +34,15 @@ export function AbujaClock() {
   return <span suppressHydrationWarning>{now ?? "--:--"}</span>;
 }
 
+export function Pin() {
+  return (
+    <svg className="pin" width="14" height="16" viewBox="0 0 14 16" fill="none" aria-hidden="true">
+      <path d="M7 15s5.5-5 5.5-9a5.5 5.5 0 10-11 0c0 4 5.5 9 5.5 9z" stroke="currentColor" strokeWidth="1.4" />
+      <circle cx="7" cy="6" r="1.9" stroke="currentColor" strokeWidth="1.4" />
+    </svg>
+  );
+}
+
 export function Arrow() {
   return (
     <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">

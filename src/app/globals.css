@@ -336,6 +336,7 @@ figure {
 .topbar,
 .hero__title,
 .hero__side,
+.hero__ctas,
 .hero__meta,
 .hero__word {
   transition:
@@ -356,8 +357,11 @@ figure {
 .hero__side {
   --in: 0.5s;
 }
+.hero__ctas {
+  --in: 0.6s;
+}
 .hero__meta {
-  --in: 0.65s;
+  --in: 0.7s;
 }
 .hero__shade {
   transition: opacity 1.4s var(--ease);
@@ -368,6 +372,7 @@ html.intro {
 html.intro .topbar,
 html.intro .hero__title,
 html.intro .hero__side,
+html.intro .hero__ctas,
 html.intro .hero__meta {
   opacity: 0;
   transform: translateY(26px);
@@ -1201,6 +1206,16 @@ html.intro .loader {
 .cta:hover > svg {
   padding: 0 14px 0 24px;
 }
+.cta__label {
+  gap: 10px;
+}
+.cta .pin {
+  flex: 0 0 auto;
+  transition: transform 0.45s var(--ease);
+}
+.cta:hover .pin {
+  transform: translateY(-2px);
+}
 .cta:active {
   transform: translateY(1px);
 }
@@ -1229,9 +1244,10 @@ html.intro .loader {
 }
 .hero__ctas {
   display: flex;
-  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
   gap: 10px;
-  margin-top: 28px;
+  margin-bottom: 18px;
 }
 
 /* footer */
@@ -2242,6 +2258,17 @@ html.intro .loader {
 }
 
 @media (max-width: 560px) {
+  .hero__ctas .cta {
+    min-height: 48px;
+    font-size: 11px;
+    letter-spacing: 0.06em;
+  }
+  .hero__ctas .cta > span {
+    padding: 0 13px;
+  }
+  .hero__ctas .cta > svg {
+    padding: 0 12px;
+  }
   .grid {
     gap: 28px 12px;
   }

@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { site, nav } from "@/content/site";
 import { Logo } from "./Logo";
-import { Arrow } from "./ui";
+import { Arrow, Pin } from "./ui";
 
 const INTRO_KEY = "eleventh-intro";
 const INTRO_MS = 2600;
@@ -175,19 +175,22 @@ export function Hero() {
           <p className="hero__lede">
             Heavyweight everyday essentials from Abuja, for the ones who wake up hungry and go to bed plotting the next move.
           </p>
-          <div className="hero__ctas">
-            <Link href="/shop" className="cta">
-              <span>Shop the drop</span>
-              <Arrow />
-            </Link>
-            <a href="#hq" className="cta cta--ghost">
-              <span>Visit Eleventh HQ</span>
-            </a>
-          </div>
         </div>
       </div>
 
       <div className="hero__foot">
+        <div className="hero__ctas">
+          <a href="#hq" className="cta cta--ghost">
+            <span className="cta__label">
+              <Pin />
+              Visit Eleventh HQ
+            </span>
+          </a>
+          <Link href="/shop" className="cta">
+            <span>Shop the drop</span>
+            <Arrow />
+          </Link>
+        </div>
         <div className="hero__meta mono">
           <span>
             Abuja — Nigeria
