@@ -1,8 +1,8 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useState } from "react";
-import { day, numbers } from "@/content/site";
+import { useEffect, useState, type CSSProperties } from "react";
+import { day, numbers, weights } from "@/content/site";
 import { SectionHead } from "./ui";
 import { useInView } from "./Reveal";
 
@@ -74,7 +74,7 @@ export function Day() {
 }
 
 /* 06 · IN NUMBERS (count up once in view) ---------------------------------------- */
-function Count({ to, run }: { to: number; run: boolean }) {
+export function Count({ to, run, delay = 0, duration = 1600 }: { to: number; run: boolean; delay?: number; duration?: number }) {
   const [v, setV] = useState(0);
   useEffect(() => {
     if (!run) return;
@@ -83,15 +83,15 @@ function Count({ to, run }: { to: number; run: boolean }) {
       return () => cancelAnimationFrame(id);
     }
     let raf = 0;
-    const t0 = performance.now();
+    const t0 = performance.now() + delay;
     const step = (t: number) => {
-      const p = Math.min(1, (t - t0) / 1600);
+      const p = Math.max(0, Math.min(1, (t - t0) / duration));
       setV(Math.round(to * (1 - Math.pow(1 - p, 3))));
       if (p < 1) raf = requestAnimationFrame(step);
     };
     raf = requestAnimationFrame(step);
     return () => cancelAnimationFrame(raf);
-  }, [run, to]);
+  }, [run, to, delay, duration]);
   return <>{v}</>;
 }
 
@@ -112,5 +112,67 @@ export function Numbers() {
         ))}
       </ul>
     </section>
+  );
+}
+
+/* 02 · WEIGHT: lines draw in, numbers count up, bars fill to their share of 360 GSM */
+const STAGGER = 140;
+const TOP = 360;
+
+export function WeightBlock() {
+  const [ref, inView] = useInView<HTMLDivElement>(0.25);
+  const heroI = weights.length;
+  return (
+    <div ref={ref} className={`weight ${inView ? "is-in" : ""}`}>
+      <ol className="weight__list">
+        {weights.map((w, i) => (
+          <li key={w.gsm} style={{ "--i": i, "--w": w.gsm / TOP } as CSSProperties}>
+            <span className="weight__n">
+              <span aria-hidden="true">
+                <Count to={w.gsm} run={inView} delay={i * STAGGER} duration={1100} />
+              </span>
+              <span className="sr-only">{w.gsm} GSM</span>
+            </span>
+            <span className="mono ta-r weight__label">
+              {w.label[0]}
+              {w.label[1] && (
+                <>
+                  <br />
+                  <span className="dim">{w.label[1]}</span>
+                </>
+              )}
+            </span>
+            <span className="weight__bar" aria-hidden="true" />
+          </li>
+        ))}
+        <li className="weight__hero" style={{ "--i": heroI, "--w": 1 } as CSSProperties}>
+          <span className="weight__n">
+            <span aria-hidden="true">
+              <Count to={TOP} run={inView} delay={heroI * STAGGER} duration={1900} />
+            </span>
+            <span className="sr-only">{TOP}</span>
+            <sup className="mono">GSM</sup>
+          </span>
+          <span className="mono ta-r weight__label">
+            The Everyday Shorts
+            <br />
+            <span className="dim">Black · Heather grey · Charcoal · Navy</span>
+          </span>
+          <span className="weight__bar" aria-hidden="true" />
+        </li>
+      </ol>
+      <figure className="weight__img">
+        <Image
+          src="/img/shorts-everyday.webp"
+          alt="The Everyday Shorts in black, heather grey, charcoal and navy"
+          fill
+          sizes="(max-width: 900px) 100vw, 25vw"
+        />
+        <figcaption className="mono">
+          <span>EVERYDAY_SHORTS.JPG</span>
+          <span>₦20,000</span>
+        </figcaption>
+      </figure>
+    </div>
   );
 }

@@ -617,15 +617,107 @@ html.intro .loader {
   gap: var(--pad);
 }
 .weight__list li {
+  --d: calc(var(--i, 0) * 140ms);
+  position: relative;
   display: flex;
   justify-content: space-between;
   align-items: flex-end;
   gap: 16px;
-  border-top: 1px solid currentColor;
-  padding: 12px 0 20px;
+  padding: 12px 0 26px;
 }
-.weight__list li:last-child {
-  border-bottom: 1px solid currentColor;
+/* hairlines draw left to right, one row after another */
+.weight__list li::before,
+.weight__list li:last-child::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 1s var(--ease) var(--d);
+}
+.weight__list li:last-child::after {
+  top: auto;
+  bottom: 0;
+  transition-delay: calc(var(--d) + 300ms);
+}
+.weight.is-in .weight__list li::before,
+.weight.is-in .weight__list li:last-child::after {
+  transform: scaleX(1);
+}
+/* each row's share of 360 GSM */
+.weight__bar {
+  position: absolute;
+  left: 0;
+  bottom: 10px;
+  width: calc(var(--w, 1) * 100%);
+  height: 3px;
+  background: color-mix(in srgb, currentColor 16%, transparent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 1.3s var(--ease) calc(var(--d) + 200ms);
+}
+.weight__hero .weight__bar {
+  height: 4px;
+  background: var(--wine);
+  transition-duration: 1.9s;
+}
+.weight.is-in .weight__bar {
+  transform: scaleX(1);
+}
+.weight__label {
+  opacity: 0;
+  transform: translateX(16px);
+  transition:
+    opacity 0.8s var(--ease) calc(var(--d) + 250ms),
+    transform 0.9s var(--ease) calc(var(--d) + 250ms);
+}
+.weight.is-in .weight__label {
+  opacity: 1;
+  transform: none;
+}
+.weight__n {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+/* room for three digits from the first frame, so counting never reflows the row */
+.weight__n > span[aria-hidden] {
+  display: inline-block;
+  min-width: 3ch;
+  font-variant-numeric: tabular-nums;
+}
+.weight__label {
+  flex: 1 1 0;
+  min-width: 0;
+}
+.weight__n sup {
+  opacity: 0;
+  transform: translateY(8px);
+  display: inline-block;
+  transition:
+    opacity 0.6s var(--ease) calc(var(--d) + 1700ms),
+    transform 0.6s var(--ease) calc(var(--d) + 1700ms);
+}
+.weight.is-in .weight__n sup {
+  opacity: 1;
+  transform: none;
+}
+.weight__img {
+  clip-path: inset(100% 0 0 0);
+  transition: clip-path 1.4s var(--ease) 0.3s;
+}
+.weight__img img {
+  transform: scale(1.14);
+  transition: transform 2s var(--ease) 0.3s;
+}
+.weight.is-in .weight__img {
+  clip-path: inset(0 0 0 0);
+}
+.weight.is-in .weight__img img {
+  transform: none;
 }
 .weight__n {
   font-family: var(--font-sans), sans-serif;
@@ -649,7 +741,7 @@ html.intro .loader {
 }
 .weight__img {
   position: relative;
-  aspect-ratio: 3 / 4.4;
+  aspect-ratio: 3 / 4;
   overflow: hidden;
   background: var(--paper-2);
 }
@@ -1403,9 +1495,7 @@ html.intro .loader {
   align-items: center;
   gap: 20px;
   padding: 10px var(--pad);
-  background: rgba(13, 13, 12, 0.92);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  background: var(--black);
   color: var(--cream);
   transform: translateY(-110%);
   transition: transform 0.5s var(--ease);
@@ -2178,7 +2268,8 @@ html.intro .loader {
     grid-template-columns: 1fr;
   }
   .weight__img {
-    aspect-ratio: 4 / 3;
+    aspect-ratio: 3 / 4;
+    max-width: 560px;
   }
 }
 

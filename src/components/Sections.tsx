@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
-import { site, weights, marquee } from "@/content/site";
+import { site, marquee } from "@/content/site";
+import { WeightBlock } from "./Interactive";
 import { bySlug, naira, type Product } from "@/content/products";
 import { SectionHead, Arrow } from "./ui";
 import { Reveal } from "./Reveal";
@@ -81,46 +82,7 @@ export function Weight() {
             in one clean fit.
           </Reveal>
         </div>
-        <div className="weight">
-          <ol className="weight__list">
-            {weights.map((w) => (
-              <li key={w.gsm}>
-                <span className="weight__n">{w.gsm}</span>
-                <span className="mono ta-r">
-                  {w.label[0]}
-                  {w.label[1] && (
-                    <>
-                      <br />
-                      <span className="dim">{w.label[1]}</span>
-                    </>
-                  )}
-                </span>
-              </li>
-            ))}
-            <li className="weight__hero">
-              <span className="weight__n">
-                360<sup className="mono">GSM</sup>
-              </span>
-              <span className="mono ta-r">
-                The Everyday Shorts
-                <br />
-                <span className="dim">Black · Heather grey · Charcoal · Navy</span>
-              </span>
-            </li>
-          </ol>
-          <figure className="weight__img">
-            <Image
-              src="/img/tank-white.webp"
-              alt="Model in a white Everyday Tank and navy Everyday Shorts"
-              fill
-              sizes="(max-width: 900px) 100vw, 25vw"
-            />
-            <figcaption className="mono">
-              <span>EVERYDAY_SHORTS.JPG</span>
-              <span>₦20,000</span>
-            </figcaption>
-          </figure>
-        </div>
+        <WeightBlock />
       </div>
       <p className="mono dim fine">Typical fabric weights, for comparison.</p>
     </section>
