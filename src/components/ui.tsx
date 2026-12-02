@@ -21,7 +21,11 @@ export function SectionHead({ n, label, right }: { n: number; label: string; rig
 export function AbujaClock() {
   const [now, setNow] = useState<string | null>(null);
   useEffect(() => {
-    const fmt = new Intl.DateTimeFormat("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: "Africa/Lagos" });
+    const fmt = new Intl.DateTimeFormat("en-GB", {
+      hour: "2-digit",
+      minute: "2-digit",
+      timeZone: "Africa/Lagos",
+    });
     const tick = () => setNow(fmt.format(new Date()));
     tick();
     const id = setInterval(tick, 15000);

@@ -2,12 +2,19 @@
 
 import Image from "next/image";
 import { useEffect, useState } from "react";
-import { site, products, day, caps, numbers, naira } from "@/content/site";
+import { day, caps, numbers } from "@/content/site";
+import { products, naira } from "@/content/products";
+import { addToBag } from "@/lib/shop";
+import { ProductCard } from "./shop/ProductCard";
 import { SectionHead, Arrow } from "./ui";
 import { Reveal, useInView } from "./Reveal";
+import Link from "next/link";
 
-/* 04 · SHOP -------------------------------------------------------------------- */
+/* 04 · SHOP: a short edit on the homepage, the full catalogue lives on /shop */
+const PICKS = ["hustle-culture-tee", "everyday-tank", "everyday-shorts", "two-tone-cap"];
+
 export function Shop() {
+  const picks = PICKS.map((s) => products.find((p) => p.slug === s)!).filter(Boolean);
   return (
     <section className="sec paper shop" id="shop">
       <SectionHead n={4} label="The drop" />
@@ -17,38 +24,23 @@ export function Shop() {
           <br />
           essentials.
         </Reveal>
-        <a href={site.shop} target="_blank" rel="noreferrer" className="ulink mono">
-          Full store <Arrow />
-        </a>
+        <Link href="/shop" className="ulink mono">
+          Shop all {products.length} pieces <Arrow />
+        </Link>
       </div>
       <ul className="grid">
-        {products.map((p, i) => (
-          <Reveal as="li" key={p.name} className="card" delay={(i % 4) * 80}>
-            <a href={site.dm} target="_blank" rel="noreferrer" aria-label={`Order the ${p.name}, ${naira(p.price)}, on Instagram`}>
-              <figure className="card__img">
-                <Image src={p.img} alt={p.alt} fill sizes="(max-width: 700px) 50vw, 25vw" />
-                <Image src={p.hover} alt="" fill sizes="(max-width: 700px) 50vw, 25vw" className="card__alt" />
-                {p.tag && <span className="card__tag mono">{p.tag}</span>}
-                <span className="card__order mono">
-                  Order in the DMs <Arrow />
-                </span>
-              </figure>
-              <div className="card__row">
-                <h3>{p.name}</h3>
-                <span className="mono">{naira(p.price)}</span>
-              </div>
-              <div className="card__row mono dim">
-                <span>{p.kind}</span>
-                <span className="swatches" aria-label={`${p.colours.length} colours`}>
-                  {p.colours.map((c) => (
-                    <i key={c} style={{ background: c }} />
-                  ))}
-                </span>
-              </div>
-            </a>
+        {picks.map((p, i) => (
+          <Reveal as="li" key={p.slug} delay={i * 80}>
+            <ProductCard p={p} />
           </Reveal>
         ))}
       </ul>
+      <div className="shop__more">
+        <Link href="/shop" className="cta">
+          <span>View all products</span>
+          <Arrow />
+        </Link>
+      </div>
     </section>
   );
 }
@@ -82,9 +74,7 @@ export function Day() {
           </h2>
           <div className="day__now" aria-live="polite">
             <span className="day__big">{cur.price}</span>
-            <span className="mono">
-              K · {cur.piece}
-            </span>
+            <span className="mono">K · {cur.piece}</span>
           </div>
         </div>
         <div className="day__stage">
@@ -129,7 +119,14 @@ export function Caps() {
       <div className="split split--top">
         <div className="caps__stage">
           {caps.map((c, k) => (
-            <Image key={c.img} src={c.img} alt={`${c.name} two-tone cap`} fill sizes="(max-width: 900px) 100vw, 50vw" className={k === i ? "is-on" : ""} />
+            <Image
+              key={c.img}
+              src={c.img}
+              alt={`${c.name} two-tone cap`}
+              fill
+              sizes="(max-width: 900px) 100vw, 50vw"
+              className={k === i ? "is-on" : ""}
+            />
           ))}
           <span className="caps__count mono">
             0{i + 1} / 0{caps.length}
@@ -146,7 +143,12 @@ export function Caps() {
             {caps.map((c, k) => (
               <li key={c.name}>
                 <button type="button" role="radio" aria-checked={k === i} onClick={() => setI(k)} onMouseEnter={() => setI(k)}>
-                  <span className="caps__sw" style={{ background: `linear-gradient(135deg, ${c.a} 50%, ${c.b} 50%)` }} />
+                  <span
+                    className="caps__sw"
+                    style={{
+                      background: `linear-gradient(135deg, ${c.a} 50%, ${c.b} 50%)`,
+                    }}
+                  />
                   <span>{c.name}</span>
                   <span className="mono dim">0{k + 1}</span>
                 </button>
@@ -155,12 +157,13 @@ export function Caps() {
           </ul>
           <div className="caps__buy">
             <span className="rows__n">
-              <small className="mono">₦</small>20<small className="mono">,000</small>
+              <small className="mono">₦</small>20
+              <small className="mono">,000</small>
             </span>
-            <a className="cta" href={site.dm} target="_blank" rel="noreferrer">
-              <span>Get the {caps[i].name}</span>
+            <button type="button" className="cta" onClick={() => addToBag("two-tone-cap", caps[i].name, "One size")}>
+              <span>Add the {caps[i].name}</span>
               <Arrow />
-            </a>
+            </button>
           </div>
         </div>
       </div>

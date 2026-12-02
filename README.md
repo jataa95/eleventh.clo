@@ -4,9 +4,30 @@ Website for **Eleventh Clothing** (`@elevenths.clo`), *The Hustler’s Club*, 1s
 
 Built with Next.js (App Router), TypeScript and plain CSS. Editorial layout inspired by tyshahello.win, restyled in the brand’s black, off-white, wine and forest green, with the traced Eleventh wordmark.
 
+## Shop
+
+| Page | What it does |
+| --- | --- |
+| `/` | Brand homepage with a short edit of four products |
+| `/shop` | Full catalogue with category filters and price sort |
+| `/shop/[slug]` | Product page: gallery, colour and size pickers, quantity, add to bag, save |
+| `/saved` | Items the shopper has hearted |
+| `/checkout` | Contact and delivery details, order summary, payment |
+
+The bag, saved items and recent orders are kept in the shopper’s browser (localStorage), so they survive reloads and stay in sync across tabs. There is no database yet.
+
+### Payments
+
+- **With Paystack:** set `NEXT_PUBLIC_PAYSTACK_PUBLIC_KEY` (for example in Vercel’s environment variables) and checkout opens Paystack for card, transfer or USSD payment of the subtotal.
+- **Without a key:** “Place order” creates an order number and a ready-to-paste summary the shopper sends to `@elevenths.clo` on Instagram, and the team confirms and takes payment by transfer.
+
+Delivery fees aren’t set on the site; delivery orders say the fee will be confirmed.
+
 ## Editing content
 
-Everything you’d want to change lives in **`src/content/site.ts`**: links (Instagram, DM, online store), address, products and prices, cap colourways, the lookbook timeline, the price list and the numbers.
+- **Products, prices, colours, sizes, photos:** `src/content/products.ts`. Add an entry and it appears in the shop, product page, bag and checkout.
+- **Everything else** (links, address, homepage copy, lookbook, caps, price list, numbers): `src/content/site.ts`.
+- **Homepage picks:** the `PICKS` list in `src/components/Interactive.tsx`.
 
 ## Media
 

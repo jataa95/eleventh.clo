@@ -1,9 +1,11 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { site, nav, heroFiles } from "@/content/site";
 import { AbujaClock } from "./ui";
 import { Logo } from "./Logo";
+import { ShopButtons } from "./shop/Chrome";
 
 /**
  * Full-screen video hero. Desktop gets the landscape walk-through of Eleventh HQ,
@@ -19,7 +21,14 @@ export function Hero() {
   useEffect(() => {
     const mq = window.matchMedia("(max-aspect-ratio: 4/5)");
     const pick = () =>
-      setSrc(mq.matches ? { mp4: "/video/campaign.mp4", poster: "/video/campaign-poster.webp" } : { mp4: "/video/store.mp4", poster: "/video/store-poster.webp" });
+      setSrc(
+        mq.matches
+          ? {
+              mp4: "/video/campaign.mp4",
+              poster: "/video/campaign-poster.webp",
+            }
+          : { mp4: "/video/store.mp4", poster: "/video/store-poster.webp" },
+      );
     pick();
     mq.addEventListener("change", pick);
     return () => mq.removeEventListener("change", pick);
@@ -76,7 +85,7 @@ export function Hero() {
         <ul className="topbar__links hide-sm">
           {nav.map((l) => (
             <li key={l.href}>
-              <a href={l.href}>{l.label}</a>
+              <Link href={l.href}>{l.label}</Link>
             </li>
           ))}
         </ul>
@@ -86,9 +95,12 @@ export function Hero() {
             <br />
             <span className="dim">The eleventh hour</span>
           </span>
-          <button type="button" className="pill-btn" onClick={toggleSound} aria-pressed={sound}>
-            Sound {sound ? "on" : "off"}
-          </button>
+          <div className="topbar__btns">
+            <button type="button" className="pill-btn" onClick={toggleSound} aria-pressed={sound}>
+              Sound {sound ? "on" : "off"}
+            </button>
+            <ShopButtons compact />
+          </div>
           <button type="button" className="pill-btn show-sm" onClick={() => setMenu(true)} aria-expanded={menu} aria-controls="menu">
             Menu
           </button>
@@ -102,9 +114,9 @@ export function Hero() {
         <ul>
           {nav.map((l) => (
             <li key={l.href}>
-              <a href={l.href} onClick={() => setMenu(false)} tabIndex={menu ? 0 : -1}>
+              <Link href={l.href} onClick={() => setMenu(false)} tabIndex={menu ? 0 : -1}>
                 {l.label}
-              </a>
+              </Link>
             </li>
           ))}
         </ul>
@@ -124,9 +136,9 @@ export function Hero() {
             Heavyweight everyday essentials from Abuja, for the ones who wake up hungry and go to bed plotting the next move.
           </p>
           <div className="hero__ctas mono">
-            <a href="#shop" className="ulink">
+            <Link href="/shop" className="ulink">
               Shop the drop
-            </a>
+            </Link>
             <a href="#hq" className="ulink">
               Visit Eleventh HQ
             </a>

@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import { site, signatures, weights, prices, marquee } from "@/content/site";
 import { SectionHead, Arrow } from "./ui";
 import { Reveal } from "./Reveal";
@@ -17,8 +18,8 @@ export function Statement() {
     <section className="sec paper statement" id="statement">
       <SectionHead n={1} label="Statement" />
       <Reveal as="h2" className="statement__title">
-        The streets don’t wait. <Pill src="/img/tee-hustle-culture-black.webp" alt="Hustle Culture tee" pos="50% 40%" /> The game
-        moves fast. Only the hungry <Pill src="/img/rack-four-tees.webp" alt="Four tees on a rail" pos="50% 45%" /> make it{" "}
+        The streets don’t wait. <Pill src="/img/tee-hustle-culture-black.webp" alt="Hustle Culture tee" pos="50% 40%" /> The game moves
+        fast. Only the hungry <Pill src="/img/rack-four-tees.webp" alt="Four tees on a rail" pos="50% 45%" /> make it{" "}
         <Pill src="/img/campaign-for-the-culture.webp" alt="Model holding Eleventh tees" pos="50% 25%" /> last.
       </Reveal>
       <div className="split split--foot">
@@ -44,7 +45,13 @@ export function Bleed() {
   return (
     <section className="bleed" aria-label="The rack">
       <div className="bleed__frame">
-        <Image src="/img/rack-model.webp" alt="Model with Eleventh tees on a clothes rail" fill sizes="100vw" style={{ objectPosition: "50% 40%" }} />
+        <Image
+          src="/img/rack-model.webp"
+          alt="Model with Eleventh tees on a clothes rail"
+          fill
+          sizes="100vw"
+          style={{ objectPosition: "50% 40%" }}
+        />
         <p className="bleed__cap mono">
           <span>Late nights · Early mornings · Risks taken · Doors kicked open</span>
           <span className="hide-sm">THE_RACK.JPG</span>
@@ -101,7 +108,12 @@ export function Weight() {
             </li>
           </ol>
           <figure className="weight__img">
-            <Image src="/img/tank-white.webp" alt="Model in a white Everyday Tank and navy Everyday Shorts" fill sizes="(max-width: 900px) 100vw, 25vw" />
+            <Image
+              src="/img/tank-white.webp"
+              alt="Model in a white Everyday Tank and navy Everyday Shorts"
+              fill
+              sizes="(max-width: 900px) 100vw, 25vw"
+            />
             <figcaption className="mono">
               <span>EVERYDAY_SHORTS.JPG</span>
               <span>₦20,000</span>
@@ -125,20 +137,25 @@ export function Signatures() {
           <br />
           One club.
         </Reveal>
-        <a href="#shop" className="ulink mono">
+        <Link href="/shop" className="ulink mono">
           Shop all tees <Arrow />
-        </a>
+        </Link>
       </div>
       <ol className="sig">
         {signatures.map((s, i) => (
           <Reveal as="li" key={s.n} className="sig__item" delay={i * 90}>
-            <figure>
-              <Image src={s.img} alt={`${s.name} tee`} fill sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 25vw" />
-              <figcaption className="mono">{s.file}</figcaption>
-            </figure>
-            <span className="mono dim">{s.n}</span>
-            <h3>{s.name}</h3>
-            <p>{s.text}</p>
+            <Link href={`/shop/${s.slug}`}>
+              <figure>
+                <Image src={s.img} alt={`${s.name} tee`} fill sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 25vw" />
+                <figcaption className="mono">{s.file}</figcaption>
+              </figure>
+              <span className="mono dim">{s.n}</span>
+              <h3>{s.name}</h3>
+              <p>{s.text}</p>
+              <span className="mono sig__shop">
+                Shop · ₦28,000 <Arrow />
+              </span>
+            </Link>
           </Reveal>
         ))}
       </ol>
@@ -219,7 +236,15 @@ export function HQ() {
         </div>
       </div>
       <Reveal className="hq__video">
-        <video muted loop playsInline autoPlay preload="none" poster="/video/store-poster.webp" aria-label="Walk-through of the Eleventh store">
+        <video
+          muted
+          loop
+          playsInline
+          autoPlay
+          preload="none"
+          poster="/video/store-poster.webp"
+          aria-label="Walk-through of the Eleventh store"
+        >
           <source src="/video/store.mp4" type="video/mp4" />
         </video>
         <p className="bleed__cap mono">
@@ -250,14 +275,12 @@ export function Contact() {
             <span>DM @{site.handle}</span>
             <Arrow />
           </a>
-          <a className="cta cta--ghost" href={site.shop} target="_blank" rel="noreferrer">
+          <Link className="cta cta--ghost" href="/shop">
             <span>Shop online</span>
             <Arrow />
-          </a>
+          </Link>
         </div>
-        <p className="mono dim">
-          Sizes M to 3XL. Pick up at HQ, or order online and in the DMs.
-        </p>
+        <p className="mono dim">Sizes M to 3XL. Order online and pick up free at HQ, or ask us about delivery.</p>
       </div>
     </section>
   );

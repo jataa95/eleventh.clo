@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { site, nav } from "@/content/site";
 import { AbujaClock } from "./ui";
 import { Logo } from "./Logo";
@@ -22,7 +23,7 @@ export function Footer() {
         <ul>
           {nav.map((l) => (
             <li key={l.href}>
-              <a href={l.href}>{l.label}</a>
+              <Link href={l.href}>{l.label}</Link>
             </li>
           ))}
         </ul>
@@ -33,9 +34,10 @@ export function Footer() {
             </a>
           </li>
           <li>
-            <a href={site.shop} target="_blank" rel="noreferrer">
-              Online store
-            </a>
+            <Link href="/saved">Saved items</Link>
+          </li>
+          <li>
+            <Link href="/checkout">Checkout</Link>
           </li>
           <li>
             <a href={site.dm} target="_blank" rel="noreferrer">
