@@ -1865,7 +1865,17 @@ html.intro .loader {
   object-fit: cover;
 }
 .pdp__info {
+  min-width: 0;
   padding-top: 6px;
+}
+.pdp__buy .cta {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.pdp__buy .cta > span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 .crumbs a {
   text-decoration: underline;
@@ -2167,7 +2177,7 @@ html.intro .loader {
 @media (max-width: 900px) {
   .pdp,
   .checkout {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   .pdp__gallery {
     position: static;
@@ -2246,6 +2256,10 @@ html.intro .loader {
   }
   .chip {
     flex: 0 0 auto;
+  }
+  .sort select {
+    flex: 1;
+    min-width: 0;
   }
 }
 
