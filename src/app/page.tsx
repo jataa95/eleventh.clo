@@ -1,6 +1,6 @@
 import { Hero } from "@/components/Hero";
-import { Statement, Bleed, Weight, Signatures, Marquee, HQ, Contact } from "@/components/Sections";
-import { Shop, Day, Caps, Numbers } from "@/components/Interactive";
+import { Statement, Bleed, Weight, Featured, Marquee, HQ, Contact } from "@/components/Sections";
+import { Day, Numbers } from "@/components/Interactive";
 import { Footer } from "@/components/Footer";
 
 export default function Home() {
@@ -14,11 +14,9 @@ export default function Home() {
         <Statement />
         <Bleed />
         <Weight />
-        <Signatures />
-        <Shop />
+        <Featured />
         <Marquee />
         <Day />
-        <Caps />
         <HQ />
         <Numbers />
         <Contact />

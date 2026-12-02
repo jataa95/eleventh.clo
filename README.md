@@ -8,7 +8,7 @@ Built with Next.js (App Router), TypeScript and plain CSS. Editorial layout insp
 
 | Page | What it does |
 | --- | --- |
-| `/` | Brand homepage with a short edit of four products |
+| `/` | Landing page with three featured pieces |
 | `/shop` | Full catalogue with category filters and price sort |
 | `/shop/[slug]` | Product page: gallery, colour and size pickers, quantity, add to bag, save |
 | `/saved` | Items the shopper has hearted |
@@ -27,7 +27,7 @@ Delivery fees aren’t set on the site; delivery orders say the fee will be conf
 
 - **Products, prices, colours, sizes, photos:** `src/content/products.ts`. Add an entry and it appears in the shop, product page, bag and checkout.
 - **Everything else** (links, address, homepage copy, lookbook, caps, price list, numbers): `src/content/site.ts`.
-- **Homepage picks:** the `PICKS` list in `src/components/Interactive.tsx`.
+- **Featured pieces on the homepage:** the `FEATURED` list in `src/components/Sections.tsx`.
 
 ## Media
 

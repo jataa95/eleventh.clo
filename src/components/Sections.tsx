@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
-import { site, signatures, weights, prices, marquee } from "@/content/site";
+import { site, weights, marquee } from "@/content/site";
+import { bySlug, naira, type Product } from "@/content/products";
 import { SectionHead, Arrow } from "./ui";
 import { Reveal } from "./Reveal";
 
@@ -18,15 +19,15 @@ export function Statement() {
     <section className="sec paper statement" id="statement">
       <SectionHead n={1} label="Statement" />
       <Reveal as="h2" className="statement__title">
-        The streets don’t wait. <Pill src="/img/tee-hustle-culture-black.webp" alt="Hustle Culture tee" pos="50% 40%" /> The game moves
-        fast. Only the hungry <Pill src="/img/rack-four-tees.webp" alt="Four tees on a rail" pos="50% 45%" /> make it{" "}
-        <Pill src="/img/campaign-for-the-culture.webp" alt="Model holding Eleventh tees" pos="50% 25%" /> last.
+        Made for the dreamers <Pill src="/img/tank-wine.webp" alt="Model in the wine Everyday Tank" pos="50% 22%" /> who refuse to sleep,
+        and the underdogs <Pill src="/img/rack-model.webp" alt="Hustlers Club tees on the rail" pos="40% 40%" /> who make their own{" "}
+        <Pill src="/img/tank-black.webp" alt="Model in the black Everyday Tank" pos="50% 22%" /> luck.
       </Reveal>
       <div className="split split--foot">
         <p className="mono">
-          Stitch by stitch
+          Think sharp
           <br />
-          <span className="dim">Move by move</span>
+          <span className="dim">Move smart</span>
         </p>
         <div className="split__r">
           <Reveal as="p" className="body-lg">
@@ -126,39 +127,54 @@ export function Weight() {
   );
 }
 
-/* 03 · SIGNATURES (dark) ---------------------------------------------------- */
-export function Signatures() {
+/* 03 · FEATURED: three pieces, the full catalogue lives on /shop ------------- */
+const FEATURED: { slug: string; img: string; pos?: string }[] = [
+  { slug: "hustle-culture-tee", img: "/img/campaign-for-the-culture.webp", pos: "50% 30%" },
+  { slug: "everyday-tank", img: "/img/tank-wine.webp", pos: "50% 25%" },
+  { slug: "two-tone-cap", img: "/img/caps-all.webp" },
+];
+
+export function Featured() {
+  const items = FEATURED.flatMap((f) => {
+    const p = bySlug(f.slug);
+    return p ? [{ ...f, p } as { slug: string; img: string; pos?: string; p: Product }] : [];
+  });
   return (
-    <section className="sec ink" id="signatures">
-      <SectionHead n={3} label="Signatures" />
+    <section className="sec paper featured" id="featured">
+      <SectionHead n={3} label="Featured" />
       <div className="sig__head">
         <Reveal as="h2" className="h2">
-          Four signatures.
-          <br />
-          One club.
+          Featured <span className="script">pieces.</span>
         </Reveal>
         <Link href="/shop" className="ulink mono">
-          Shop all tees <Arrow />
+          Shop everything <Arrow />
         </Link>
       </div>
-      <ol className="sig">
-        {signatures.map((s, i) => (
-          <Reveal as="li" key={s.n} className="sig__item" delay={i * 90}>
-            <Link href={`/shop/${s.slug}`}>
-              <figure>
-                <Image src={s.img} alt={`${s.name} tee`} fill sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 25vw" />
-                <figcaption className="mono">{s.file}</figcaption>
+      <ul className="feat">
+        {items.map(({ p, img, pos }, i) => (
+          <Reveal as="li" key={p.slug} className="feat__item" delay={i * 100}>
+            <Link href={`/shop/${p.slug}`}>
+              <figure className="feat__img">
+                <Image
+                  src={img}
+                  alt={p.images[0].alt}
+                  fill
+                  sizes="(max-width: 860px) 100vw, 33vw"
+                  style={{ objectPosition: pos ?? "50% 50%" }}
+                />
+                <span className="feat__cta mono">
+                  Shop now <Arrow />
+                </span>
               </figure>
-              <span className="mono dim">{s.n}</span>
-              <h3>{s.name}</h3>
-              <p>{s.text}</p>
-              <span className="mono sig__shop">
-                Shop · ₦28,000 <Arrow />
-              </span>
+              <div className="feat__row">
+                <span className="mono dim">0{i + 1}</span>
+                <h3>{p.name}</h3>
+                <span className="mono">{naira(p.price)}</span>
+              </div>
             </Link>
           </Reveal>
         ))}
-      </ol>
+      </ul>
     </section>
   );
 }
@@ -184,11 +200,11 @@ export function Marquee({ dark = false }: { dark?: boolean }) {
   );
 }
 
-/* 07 · HQ ---------------------------------------------------------------------- */
+/* 05 · HQ ---------------------------------------------------------------------- */
 export function HQ() {
   return (
     <section className="sec paper" id="hq">
-      <SectionHead n={7} label="Eleventh HQ" />
+      <SectionHead n={5} label="Eleventh HQ" />
       <div className="split split--top">
         <div>
           <Reveal as="h2" className="h2">
@@ -212,55 +228,33 @@ export function HQ() {
             Get directions <Arrow />
           </a>
         </div>
-        <div>
-          <ul className="rows">
-            {prices.map((p) => (
-              <li key={p.label}>
-                <span className="mono">
-                  {p.label}
-                  <br />
-                  <span className="dim">{p.note}</span>
-                </span>
-                <span className="rows__n">
-                  <small className="mono">₦</small>
-                  {p.value}
-                  <small className="mono">,000</small>
-                </span>
-              </li>
-            ))}
-          </ul>
-          <p className="rows__foot mono">
-            <span>Prices per piece</span>
-            <span>All prices in naira</span>
+        <Reveal className="hq__video">
+          <video
+            muted
+            loop
+            playsInline
+            autoPlay
+            preload="none"
+            poster="/video/store-poster.webp"
+            aria-label="Walk-through of the Eleventh store"
+          >
+            <source src="/video/store.mp4" type="video/mp4" />
+          </video>
+          <p className="bleed__cap mono">
+            <span>The rail is there. You just have to pull up.</span>
+            <span className="hide-sm">ELEVENTH_HQ.MP4</span>
           </p>
-        </div>
+        </Reveal>
       </div>
-      <Reveal className="hq__video">
-        <video
-          muted
-          loop
-          playsInline
-          autoPlay
-          preload="none"
-          poster="/video/store-poster.webp"
-          aria-label="Walk-through of the Eleventh store"
-        >
-          <source src="/video/store.mp4" type="video/mp4" />
-        </video>
-        <p className="bleed__cap mono">
-          <span>The rail is there. You just have to pull up.</span>
-          <span className="hide-sm">ELEVENTH_HQ.MP4</span>
-        </p>
-      </Reveal>
     </section>
   );
 }
 
-/* 09 · CONTACT + footer ------------------------------------------------------------ */
+/* 07 · CONTACT + footer ------------------------------------------------------------ */
 export function Contact() {
   return (
     <section className="sec ink contact" id="contact">
-      <SectionHead n={9} label="Contact" right="23:00 · The eleventh hour" />
+      <SectionHead n={7} label="Contact" right="23:00 · The eleventh hour" />
       <div className="contact__body">
         <Reveal as="h2" className="contact__title">
           Pull up, or slide

@@ -2,10 +2,8 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { site, nav, heroFiles } from "@/content/site";
-import { AbujaClock } from "./ui";
+import { site, nav } from "@/content/site";
 import { Logo } from "./Logo";
-import { ShopButtons } from "./shop/Chrome";
 
 /**
  * Full-screen video hero. Desktop gets the landscape walk-through of Eleventh HQ,
@@ -15,7 +13,6 @@ export function Hero() {
   const video = useRef<HTMLVideoElement>(null);
   const [src, setSrc] = useState<{ mp4: string; poster: string } | null>(null);
   const [sound, setSound] = useState(false);
-  const [peek, setPeek] = useState<number | null>(null);
   const [menu, setMenu] = useState(false);
 
   useEffect(() => {
@@ -61,27 +58,13 @@ export function Hero() {
             <source src={src.mp4} type="video/mp4" />
           </video>
         )}
-        {heroFiles.map((f, i) => (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img key={f.src} src={f.src} alt="" className={`hero__peek ${peek === i ? "is-on" : ""}`} loading="lazy" />
-        ))}
       </div>
       <div className="hero__shade" aria-hidden="true" />
 
       <nav className="topbar mono" aria-label="Main">
         <a href="#top" className="topbar__brand" aria-label="Eleventh Clothing, home">
           <Logo className="topbar__logo" />
-          <span>
-            {site.club}
-            <br />
-            <span className="dim">Clothing</span>
-          </span>
         </a>
-        <span className="topbar__meta hide-sm">
-          Abuja — Nigeria
-          <br />
-          <span className="dim">Est. {site.est}</span>
-        </span>
         <ul className="topbar__links hide-sm">
           {nav.map((l) => (
             <li key={l.href}>
@@ -90,17 +73,9 @@ export function Hero() {
           ))}
         </ul>
         <div className="topbar__right">
-          <span className="hide-sm">
-            Abuja: <AbujaClock />
-            <br />
-            <span className="dim">The eleventh hour</span>
-          </span>
-          <div className="topbar__btns">
-            <button type="button" className="pill-btn" onClick={toggleSound} aria-pressed={sound}>
-              Sound {sound ? "on" : "off"}
-            </button>
-            <ShopButtons compact />
-          </div>
+          <button type="button" className="pill-btn" onClick={toggleSound} aria-pressed={sound}>
+            Sound {sound ? "on" : "off"}
+          </button>
           <button type="button" className="pill-btn show-sm" onClick={() => setMenu(true)} aria-expanded={menu} aria-controls="menu">
             Menu
           </button>
@@ -149,28 +124,9 @@ export function Hero() {
       <div className="hero__foot">
         <div className="hero__meta mono">
           <span>
-            Sizes {site.sizes}
+            {site.club}
             <br />
-            <span className="dim">Heavyweight cotton</span>
-          </span>
-          <span className="hide-sm">
-            {site.coords.lat}
-            <br />
-            {site.coords.lng}
-          </span>
-          <span className="hero__files hide-sm">
-            {heroFiles.map((f, i) => (
-              <button
-                key={f.label}
-                type="button"
-                onMouseEnter={() => setPeek(i)}
-                onMouseLeave={() => setPeek(null)}
-                onFocus={() => setPeek(i)}
-                onBlur={() => setPeek(null)}
-              >
-                {f.label}
-              </button>
-            ))}
+            <span className="dim">Abuja · Est. {site.est}</span>
           </span>
           <span className="ta-r">
             Scroll ↓
